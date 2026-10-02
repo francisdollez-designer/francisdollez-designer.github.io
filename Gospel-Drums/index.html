@@ -21,6 +21,15 @@
     --silence: #6B6F95;
     --radius: 10px;
     --maxw: 640px;
+
+    --c-neuf: #E8C547;
+    --c-neuf-text: #2B2308;
+    --c-cours: #4C8BF5;
+    --c-cours-text: #FFFFFF;
+    --c-acquis: #5FAE67;
+    --c-acquis-text: #0E1F10;
+    --c-sans: #9397B8;
+    --c-sans-text: #15182E;
   }
 
   *{ box-sizing: border-box; }
@@ -131,6 +140,42 @@
   .nav-progress{ font-size: 14px; color: var(--muted); white-space: nowrap; }
   .nav-progress strong{ color: var(--done); font-size: 15px; }
 
+  /* ---------- Filter bar ---------- */
+  .filterbar{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 14px 24px 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-btn{
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+  }
+  .filter-btn .dot{ width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+  .filter-btn .count{ color: inherit; opacity: 0.7; font-size: 12px; }
+  .filter-btn.active{ font-weight: 700; }
+  .filter-btn.active .count{ opacity: 0.75; }
+  .filter-btn[data-filter="all"].active{ background: var(--text); border-color: var(--text); color: var(--bg); }
+  .filter-btn[data-filter="neuf"].active{ background: var(--c-neuf); border-color: var(--c-neuf); color: var(--c-neuf-text); }
+  .filter-btn[data-filter="cours"].active{ background: var(--c-cours); border-color: var(--c-cours); color: var(--c-cours-text); }
+  .filter-btn[data-filter="acquis"].active{ background: var(--c-acquis); border-color: var(--c-acquis); color: var(--c-acquis-text); }
+  .filter-btn[data-filter="sans"].active{ background: var(--c-sans); border-color: var(--c-sans); color: var(--c-sans-text); }
+
+  .song.filtered-out{ display: none; }
+
   /* ---------- Sections ---------- */
   .part{
     max-width: var(--maxw);
@@ -155,9 +200,10 @@
     background: var(--panel);
     transition: border-color 0.15s;
   }
-  .song.status-cours{ border-color: rgba(212,166,87,0.5); }
-  .song.status-acquis{ border-color: rgba(134,165,131,0.5); }
-  .song.status-sans{ border-color: rgba(107,111,149,0.5); }
+  .song.status-neuf{ border-color: rgba(232,197,71,0.4); }
+  .song.status-cours{ border-color: rgba(76,139,245,0.5); }
+  .song.status-acquis{ border-color: rgba(95,174,103,0.5); }
+  .song.status-sans{ border-color: rgba(147,151,184,0.5); }
 
   .song-head{
     display: flex;
@@ -179,9 +225,10 @@
     flex-shrink: 0;
     padding-top: 2px;
   }
-  .song.status-acquis .song-num{ color: var(--done); }
-  .song.status-cours .song-num{ color: var(--gold); }
-  .song.status-sans .song-num{ color: var(--silence); }
+  .song.status-neuf .song-num{ color: var(--c-neuf); }
+  .song.status-acquis .song-num{ color: var(--c-acquis); }
+  .song.status-cours .song-num{ color: var(--c-cours); }
+  .song.status-sans .song-num{ color: var(--c-sans); }
 
   .song-main{ flex: 1; min-width: 0; }
   .song-title{
@@ -232,10 +279,11 @@
     background: currentColor;
     opacity: 0.6;
   }
-  .status-btn[data-status="cours"].active{ background: rgba(212,166,87,0.18); border-color: var(--gold); color: var(--gold); }
-  .status-btn[data-status="acquis"].active{ background: rgba(134,165,131,0.18); border-color: var(--done); color: var(--done); }
-  .status-btn[data-status="sans"].active{ background: rgba(107,111,149,0.22); border-color: var(--silence); color: #C7C9E0; }
-  .status-btn[data-status="neuf"].active{ background: var(--panel-hi); border-color: var(--muted); color: var(--text); }
+  .status-btn.active{ font-weight: 700; }
+  .status-btn[data-status="neuf"].active{ background: var(--c-neuf); border-color: var(--c-neuf); color: var(--c-neuf-text); }
+  .status-btn[data-status="cours"].active{ background: var(--c-cours); border-color: var(--c-cours); color: var(--c-cours-text); }
+  .status-btn[data-status="acquis"].active{ background: var(--c-acquis); border-color: var(--c-acquis); color: var(--c-acquis-text); }
+  .status-btn[data-status="sans"].active{ background: var(--c-sans); border-color: var(--c-sans); color: var(--c-sans-text); }
 
   .song-body{
     max-height: 0;
@@ -269,6 +317,42 @@
     padding: 3px 8px;
     margin-bottom: 12px;
   }
+
+  .local-video{
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 8px;
+    background: #000;
+    display: block;
+  }
+
+  /* ---------- Version tabs (multi-sources per song) ---------- */
+  .version-tabs{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .version-tab{
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .version-tab.active{
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg);
+    font-weight: 700;
+  }
+  .version-pane{ display: none; }
+  .version-pane.active{ display: block; }
 
   /* ---------- Transition rows (no media) ---------- */
   .song.plain{ background: transparent; border-style: dashed; }
@@ -321,8 +405,16 @@
     <button class="nav-tab active" data-target="#partie1">Partie 1</button>
     <button class="nav-tab" data-target="#partie2">Partie 2</button>
   </div>
-  <div class="nav-progress"><strong id="doneCount">0</strong>/17 acquis</div>
+  <div class="nav-progress"><strong id="doneCount">0</strong>/<span id="totalCount">18</span> acquis</div>
 </nav>
+
+<div class="filterbar" id="filterbar">
+  <button class="filter-btn active" data-filter="all"><span class="count" id="count-all">20</span> Tous</button>
+  <button class="filter-btn" data-filter="neuf"><span class="dot"></span><span class="count" id="count-neuf">0</span> À travailler</button>
+  <button class="filter-btn" data-filter="cours"><span class="dot"></span><span class="count" id="count-cours">0</span> En cours</button>
+  <button class="filter-btn" data-filter="acquis"><span class="dot"></span><span class="count" id="count-acquis">0</span> Acquis</button>
+  <button class="filter-btn" data-filter="sans"><span class="dot"></span><span class="count" id="count-sans">0</span> Pas de batterie</button>
+</div>
 
 <section class="part" id="partie1">
   <p class="part-title">Partie 1</p>
@@ -340,29 +432,56 @@
 
 <script>
 const DATA1 = [
-  { id:1, title:"Intro + Oh holy night", meta:"G min + A# · intro", audio:"Intro.m4a" },
-  { id:2, title:"O come all ye faithful", meta:"version Kirk Franklin · G#m", video:"pBLDd_brEjk" },
-  { id:3, title:"Go tell it on the mountain", meta:"version Maverick City · A maj", video:"z1RpUV2AQ24" },
-  { id:4, title:"Jesus oh what a wonderful child", meta:"version The Walls Group · D maj", video:"44CvlS1csK4" },
-  { id:5, title:"Coventry carol", meta:"version Gospel Faith · F min", video:"WBs-IoQvhBI" },
-  { id:6, title:"God rest ye merry gentlemen", meta:"version Robert Glasper & Cynthia Erivo (live) · D min", video:"O1jz7xw9OyQ" },
-  { id:7, title:"Mary did you know", meta:"version Noble G · F min", audio:"Mary_did_you_know.m4a" },
+  { id:1, title:"Intro + Oh holy night", meta:"G min + A# · intro",
+    versions:[{label:"Intro", type:"local-audio", src:"Intro.m4a"}] },
+  { id:2, title:"O come all ye faithful", meta:"version Kirk Franklin · G#m",
+    versions:[{label:"Référence", type:"youtube", src:"pBLDd_brEjk"}] },
+  { id:3, title:"Go tell it on the mountain", meta:"version Maverick City · A maj",
+    versions:[{label:"Référence", type:"youtube", src:"z1RpUV2AQ24"}] },
+  { id:4, title:"Jesus oh what a wonderful child", meta:"version The Walls Group · D maj",
+    versions:[{label:"Référence", type:"youtube", src:"44CvlS1csK4"}] },
+  { id:5, title:"Coventry carol", meta:"version Gospel Faith · F min",
+    versions:[{label:"Référence", type:"youtube", src:"WBs-IoQvhBI"}] },
+  { id:6, title:"God rest ye merry gentlemen", meta:"version Robert Glasper & Cynthia Erivo (live) · D min",
+    versions:[{label:"Référence", type:"youtube", src:"O1jz7xw9OyQ"}] },
+  { id:7, title:"Mary did you know", meta:"version Noble G · F min",
+    versions:[{label:"Référence", type:"local-audio", src:"Mary_did_you_know.m4a"}] },
   { id:8, title:"Interlude musicale", meta:"F min", plain:true },
-  { id:9, title:"Afro christmas", meta:"version Joe Mettle · C maj", video:"UFQhHjcQUmU" },
+  { id:9, title:"Afro christmas", meta:"version Joe Mettle · C maj",
+    versions:[{label:"Référence", type:"youtube", src:"UFQhHjcQUmU"}] },
 ];
 
 const DATA2 = [
-  { id:10, title:"Joyful joyful", meta:"Sister Act 2 · Db", video:"6Us9wOGOCLM" },
-  { id:11, title:"The name of Jesus", meta:"version Maranda Curtis · Eb min", video:"qlN3IgQfs9M" },
-  { id:12, title:"Promises", meta:"version Lisa Knowles · A maj", video:"FugV-gH7B1M" },
-  { id:13, title:"I'll be home for christmas", meta:"A#", video:"4zJQOyEXUbs" },
-  { id:14, title:"Have yourself a merry little christmas", meta:"version Whitney Houston · F maj", video:"7g79Ja0qjWU" },
-  { id:15, title:"Hosanna", meta:"version Total Praise · G maj", video:"PdSchHT4BK0" },
-  { id:16, title:"Amazing grace", meta:"version du groupe · D maj", audio:"AMazing-grace-version-du-groupe.mp3" },
-  { id:17, title:"Compte les bienfaits de Dieu", meta:"version Samuel Joseph · F# maj", video:"J-NJTheJFc8" },
+  { id:10, title:"Joyful joyful", meta:"Sister Act 2 · Db",
+    versions:[
+      {label:"Référence", type:"youtube", src:"6Us9wOGOCLM"},
+      {label:"Répétition groupe", type:"local-audio", src:"joyful-joyful.mp3"}
+    ] },
+  { id:11, title:"The name of Jesus", meta:"version Maranda Curtis · Eb min",
+    versions:[{label:"Référence", type:"youtube", src:"qlN3IgQfs9M"}] },
+  { id:12, title:"Promises", meta:"version Lisa Knowles · A maj",
+    versions:[{label:"Référence", type:"youtube", src:"FugV-gH7B1M"}] },
+  { id:13, title:"I'll be home for christmas", meta:"A#",
+    versions:[{label:"Référence", type:"youtube", src:"4zJQOyEXUbs"}] },
+  { id:14, title:"Have yourself a merry little christmas", meta:"version Whitney Houston · F maj",
+    versions:[{label:"Référence", type:"youtube", src:"7g79Ja0qjWU"}] },
+  { id:15, title:"Hosanna", meta:"version Total Praise · G maj",
+    versions:[
+      {label:"Référence", type:"youtube", src:"PdSchHT4BK0"},
+      {label:"Répétition groupe", type:"local-audio", src:"hosana.mp3"}
+    ] },
+  { id:16, title:"Amazing grace", meta:"version du groupe · D maj",
+    versions:[{label:"Référence", type:"local-audio", src:"AMazing-grace-version-du-groupe.mp3"}] },
+  { id:17, title:"Compte les bienfaits de Dieu", meta:"version Samuel Joseph · F# maj",
+    versions:[{label:"Référence", type:"youtube", src:"J-NJTheJFc8"}] },
   { id:18, title:"Chanté Noël", meta:"", plain:true },
-  { id:19, title:"Medley gospel traditionnel", meta:"Nobody knows the trouble I've seen · Soon and very soon · Let it shine · Swing low sweet chariot · Down by the riverside — version Gospel Faith · D maj", plain:true },
-  { id:20, title:"Oh happy day", meta:"version Gospel Faith · C maj", audio:"happyday.mp3" },
+  { id:19, title:"Medley gospel traditionnel", meta:"Nobody knows the trouble I've seen · Soon and very soon · Let it shine · Swing low sweet chariot · Down by the riverside — version Gospel Faith · D maj",
+    versions:[
+      {label:"Répétition 1", type:"local-audio", src:"Medley-gospel01.mp3"},
+      {label:"Répétition 2", type:"local-audio", src:"Medley-gospel02.mp3"}
+    ] },
+  { id:20, title:"Oh happy day", meta:"version Gospel Faith · C maj",
+    versions:[{label:"Référence", type:"local-audio", src:"happyday.mp3"}] },
 ];
 
 const STATUSES = [
@@ -373,29 +492,51 @@ const STATUSES = [
 ];
 
 const STORAGE_KEY = "gospel-set-status";
-function getStatuses(){
-  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
-  catch(e){ return {}; }
+let memoryStatuses = {};
+try{ memoryStatuses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+catch(e){ memoryStatuses = {}; }
+
+function getStatuses(){ return memoryStatuses; }
+function saveStatuses(s){
+  memoryStatuses = s;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+  catch(e){ /* localStorage indisponible (ex: ouverture en fichier local) — on continue en mémoire */ }
 }
-function saveStatuses(s){ localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+
+function renderVersionPane(v, index){
+  let inner = '';
+  if(v.type === 'youtube'){
+    inner = `<div class="video-wrap"><iframe loading="lazy" src="https://www.youtube.com/embed/${v.src}" title="${v.label}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  } else if(v.type === 'local-video'){
+    inner = `<video class="local-video" controls preload="none" src="${v.src}"></video>`;
+  } else if(v.type === 'local-audio'){
+    inner = `<audio controls preload="none" src="${v.src}"></audio>`;
+  }
+  return `<div class="version-pane${index === 0 ? ' active' : ''}" data-index="${index}">${inner}</div>`;
+}
+
+function renderMedia(song){
+  if(!song.versions || !song.versions.length) return '';
+  const versions = song.versions;
+
+  let tabsHtml = '';
+  if(versions.length > 1){
+    tabsHtml = `<div class="version-tabs">${versions.map((v,i) =>
+      `<button class="version-tab${i===0 ? ' active' : ''}" data-index="${i}">${v.label}</button>`
+    ).join('')}</div>`;
+  }
+
+  const panesHtml = versions.map((v,i) => renderVersionPane(v, i)).join('');
+
+  return `<div class="song-media">${tabsHtml}${panesHtml}</div>`;
+}
 
 function renderSong(song){
   const el = document.createElement('div');
   el.className = 'song' + (song.plain ? ' plain' : '');
   el.id = 'song-' + song.id;
 
-  let mediaHtml = '';
-  if(song.video){
-    mediaHtml = `<div class="song-media">
-      <span class="media-tag">Vidéo</span>
-      <div class="video-wrap"><iframe loading="lazy" src="https://www.youtube.com/embed/${song.video}" title="${song.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    </div>`;
-  } else if(song.audio){
-    mediaHtml = `<div class="song-media">
-      <span class="media-tag">Audio</span>
-      <audio controls preload="none" src="${song.audio}"></audio>
-    </div>`;
-  }
+  const mediaHtml = renderMedia(song);
 
   const statusButtons = STATUSES.map(s =>
     `<button class="status-btn" data-status="${s.key}"><span class="dot"></span>${s.label}</button>`
@@ -416,12 +557,19 @@ function renderSong(song){
     ${!song.plain ? `<div class="song-body">${mediaHtml}</div>` : ''}
   `;
 
+  function recalcBody(){
+    const body = el.querySelector('.song-body');
+    if(el.classList.contains('open')){ body.style.maxHeight = body.scrollHeight + 'px'; }
+  }
+
   if(!song.plain){
     el.querySelector('.song-head-top').addEventListener('click', () => {
       el.classList.toggle('open');
       const body = el.querySelector('.song-body');
       body.style.maxHeight = el.classList.contains('open') ? body.scrollHeight + 'px' : '0px';
     });
+
+    el.querySelectorAll('video').forEach(v => v.addEventListener('loadedmetadata', recalcBody));
 
     el.querySelectorAll('.status-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -433,6 +581,26 @@ function renderSong(song){
         saveStatuses(statuses);
         applyStatus(song.id, statuses[song.id]);
         updateCounter();
+      });
+    });
+
+    el.querySelectorAll('.version-tab').forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = tab.dataset.index;
+        el.querySelectorAll('.version-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        el.querySelectorAll('.version-pane').forEach(p => {
+          const isActive = p.dataset.index === idx;
+          p.classList.toggle('active', isActive);
+          if(!isActive){
+            // pause any playing media in the hidden pane
+            const media = p.querySelector('video, audio, iframe');
+            if(media && media.tagName !== 'IFRAME'){ media.pause(); }
+            if(media && media.tagName === 'IFRAME'){ media.src = media.src; }
+          }
+        });
+        recalcBody();
       });
     });
   }
@@ -452,11 +620,48 @@ function applyStatus(id, statusKey){
   }
 }
 
-function updateCounter(){
+const ALL_SONGS = [...DATA1, ...DATA2];
+const PLAYABLE_SONGS = ALL_SONGS.filter(s => !s.plain);
+let currentFilter = 'all';
+
+function statusOf(song){
+  if(song.plain) return null;
   const statuses = getStatuses();
-  const count = Object.values(statuses).filter(v => v === 'acquis').length;
-  document.getElementById('doneCount').textContent = count;
+  return statuses[song.id] || 'neuf';
 }
+
+function updateCounter(){
+  const counts = { neuf:0, cours:0, acquis:0, sans:0 };
+  PLAYABLE_SONGS.forEach(s => { counts[statusOf(s)]++; });
+
+  document.getElementById('doneCount').textContent = counts.acquis;
+  document.getElementById('totalCount').textContent = PLAYABLE_SONGS.length;
+  document.getElementById('count-all').textContent = ALL_SONGS.length;
+  document.getElementById('count-neuf').textContent = counts.neuf;
+  document.getElementById('count-cours').textContent = counts.cours;
+  document.getElementById('count-acquis').textContent = counts.acquis;
+  document.getElementById('count-sans').textContent = counts.sans;
+
+  applyFilter();
+}
+
+function applyFilter(){
+  ALL_SONGS.forEach(song => {
+    const el = document.getElementById('song-' + song.id);
+    if(!el) return;
+    const match = currentFilter === 'all' || statusOf(song) === currentFilter;
+    el.classList.toggle('filtered-out', !match);
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter();
+  });
+});
 
 const songs1El = document.getElementById('songs1');
 const songs2El = document.getElementById('songs2');
