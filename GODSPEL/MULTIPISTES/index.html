@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier multipiste — Set gospel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10142A;
+    --panel: #1A2047;
+    --panel-hi: #232B5C;
+    --gold: #D4A657;
+    --gold-dim: #8C7239;
+    --text: #F1EEE6;
+    --muted: #8B90B5;
+    --line: #2A3166;
+    --mute: #D4604A;
+    --solo: #E8C547;
+    --radius: 12px;
+    --maxw: 760px;
+  }
+
+  *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Work Sans', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 60px;
+    font-size: 16px;
+    user-select: none;
+  }
+
+  h1, .track-label{ font-family: 'Fraunces', Georgia, serif; }
+  .mono{ font-family: 'JetBrains Mono', monospace; }
+
+  .hero{
+    padding: 28px 20px 16px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .hero .eyebrow{
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    margin: 0 0 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero h1{
+    font-size: clamp(26px, 6vw, 36px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 8px;
+  }
+  .hero p{
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 58ch;
+  }
+
+
+  /* ---------- Sélecteur de morceau ---------- */
+  .songs-nav{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 4px 20px 14px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .song-pill{
+    flex-shrink: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .song-pill .num{ opacity: 0.6; margin-right: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .song-pill.active{ background: var(--gold); border-color: var(--gold); color: var(--bg); }
+
+  /* ---------- Transport (sticky) ---------- */
+  .transport{
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(16,20,42,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 20px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+
+  .transport-row1{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .play-btn{
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: none;
+    color: var(--bg);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.1s;
+  }
+  .play-btn:active{ transform: scale(0.94); }
+
+  .time-display{
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .time-display strong{ color: var(--text); }
+
+  .progress-wrap{
+    flex: 1;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .progress-track{
+    position: relative;
+    width: 100%;
+    height: 8px;
+    background: var(--panel-hi);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill{
+    position: absolute;
+    top:0; left:0; height: 100%;
+    width: 0%;
+    background: var(--gold);
+    border-radius: 999px;
+  }
+
+  .transport-row2{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .field{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field label{
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .field input[type="number"]{
+    width: 58px;
+    background: var(--panel-hi);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    text-align: center;
+  }
+  .field input[type="number"]::-webkit-inner-spin-button{ opacity: 0.6; }
+
+  /* ---------- Track list ---------- */
+  .tracks{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 18px 20px 10px;
+  }
+  .tracks-label{
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+
+  .track{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+  .track.is-muted{ opacity: 0.45; }
+  .track.metronome{ border-color: rgba(212,166,87,0.35); }
+
+  .track-info{ flex: 1; min-width: 0; }
+  .track-label{
+    font-size: 16.5px;
+    font-weight: 600;
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .track-sub{
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .track-controls{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-toggle{
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel-hi);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .btn-toggle.active-mute{ background: var(--mute); border-color: var(--mute); color: #fff; }
+  .btn-toggle.active-solo{ background: var(--solo); border-color: var(--solo); color: var(--bg); }
+
+  .vol-slider{
+    width: 92px;
+    accent-color: var(--gold);
+  }
+
+  @media (max-width: 480px){
+    .vol-slider{ width: 64px; }
+    .track-sub{ display: none; }
+  }
+
+  /* ---------- Metronome settings row ---------- */
+  .metro-settings{
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 0 14px 12px;
+    margin-top: -4px;
+  }
+
+  /* ---------- Add track ---------- */
+  .add-track{
+    border: 1.5px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 10px;
+    background: transparent;
+  }
+  .add-track strong{ display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+  .add-btn{
+    margin-top: 10px;
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  input[type="file"]{ display: none; }
+
+  footer{
+    max-width: var(--maxw);
+    margin: 20px auto 0;
+    padding: 0 20px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 900px){
+    :root{ --maxw: 920px; }
+    body{ font-size: 17px; }
+    .hero h1{ font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow" id="songMeta">Atelier multipiste</p>
+  <h1 id="songTitle">Promises</h1>
+  <p>Coupe ou isole chaque piste, ajoute ta propre batterie, et cale un métronome dessus. Tout se joue en local, directement dans Safari.</p>
+</header>
+
+<nav class="songs-nav" id="songsNav"></nav>
+
+<div class="transport">
+  <div class="transport-row1">
+    <button class="play-btn" id="playBtn">▶</button>
+    <div class="time-display"><strong id="timeNow">0:00</strong> / <span id="timeTotal">0:00</span></div>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+</div>
+
+<main class="tracks">
+  <p class="tracks-label">Pistes</p>
+  <div id="trackList"></div>
+
+  <div class="add-track" id="addTrackBox">
+    <strong>Ma batterie</strong>
+    Ajoute l'enregistrement de ta propre piste après répétition.
+    <br>
+    <button class="add-btn" id="addTrackBtn">+ Ajouter un fichier</button>
+    <input type="file" id="fileInput" accept="audio/*">
+  </div>
+</main>
+
+<footer>
+  Les pistes sont lues localement, sans connexion. La piste "Ma batterie" ajoutée via le bouton n'est pas sauvegardée : elle disparaît si tu changes de morceau ou rouvres la page.
+</footer>
+
+<script>
+// ---------- Données ----------
+const STEM_DEFS = [
+  { id:'drums',   label:'Batterie (originale)',   file:'drums.mp3' },
+  { id:'bass',    label:'Basse',                   file:'bass.mp3' },
+  { id:'piano',   label:'Piano',                   file:'piano.mp3' },
+  { id:'guitar',  label:'Guitare',                 file:'guitar.mp3' },
+  { id:'vocals',  label:'Voix',                    file:'vocals.mp3' },
+  { id:'other',   label:'Autres',                  file:'other.mp3' },
+  { id:'instrum', label:'Instrumental complet',    file:'instrum.mp3' },
+  { id:'fullmix', label:'Mix complet (référence)', file:'full-mix.mp3' },
+];
+
+// bpm / offset mesurés sur la piste batterie. Pour ajouter un morceau : un dossier dans songs/ + une ligne ici.
+const SONGS = [
+  { num:11, title:'The name of Jesus', meta:'Maranda Curtis · Eb min', folder:'name-of-jesus', bpm:126, offset:0.28 },
+  { num:12, title:'Promises',          meta:'Lisa Knowles · A maj',    folder:'promises',      bpm:102, offset:0.33 },
+];
+
+const DEFAULT_BPM = 102;
+
+// ---------- État ----------
+let audioCtx = null;
+let isPlaying = false;
+let position = 0;        // position transport en secondes
+let duration = 0;
+let playStartCtxTime = 0;
+let playStartOffset = 0;
+let rafId = null;
+
+let soloActive = false;
+const tracks = []; // {id, label, audioEl, muted, soloed, volume, removable}
+
+// Métronome
+let metroEnabled = true;
+let metroMuted = false;
+let metroSoloed = false;
+let metroVolume = 0.8;
+let metroGain = null;
+let bpm = DEFAULT_BPM;
+let beatOffset = 0.33;
+let beatsPerBar = 4;
+let metroSchedulerId = null;
+let nextClickCtxTime = 0;
+let nextBeatIndex = 0;
+const SCHEDULE_AHEAD = 0.12; // s
+const SCHEDULER_INTERVAL = 25; // ms
+
+function ensureAudioCtx(){
+  if(!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    metroGain = audioCtx.createGain();
+    metroGain.gain.value = metroVolume;
+    metroGain.connect(audioCtx.destination);
+  }
+  return audioCtx;
+}
+
+function transportTime(){
+  if(!isPlaying) return position;
+  return playStartOffset + (audioCtx.currentTime - playStartCtxTime);
+}
+
+function fmtTime(s){
+  if(!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+// ---------- Rendu des pistes ----------
+const trackListEl = document.getElementById('trackList');
+
+function renderTrack(t){
+  const row = document.createElement('div');
+  row.className = 'track';
+  row.id = 'row-' + t.id;
+  row.innerHTML = `
+    <div class="track-info">
+      <p class="track-label">${t.label}</p>
+      <p class="track-sub">${t.removable ? 'Ajoutée localement' : 'Piste extraite'}</p>
+    </div>
+    <div class="track-controls">
+      <button class="btn-toggle" data-action="mute" title="Couper">M</button>
+      <button class="btn-toggle" data-action="solo" title="Isoler">S</button>
+      <input type="range" class="vol-slider" min="0" max="100" value="${Math.round(t.volume*100)}">
+    </div>
+  `;
+  trackListEl.appendChild(row);
+
+  row.querySelector('[data-action="mute"]').addEventListener('click', () => {
+    t.muted = !t.muted;
+    applyMixState();
+  });
+  row.querySelector('[data-action="solo"]').addEventListener('click', () => {
+    t.soloed = !t.soloed;
+    applyMixState();
+  });
+  row.querySelector('.vol-slider').addEventListener('input', (e) => {
+    t.volume = e.target.value / 100;
+    if(t.audioEl) t.audioEl.volume = t.volume;
+  });
+}
+
+function renderMetroRow(){
+  const row = document.createElement('div');
+  row.className = 'track metronome';
+  row.id = 'row-metro';
+  row.innerHTML = `
+    <div class="track-info">
+      <p class="track-label">Métronome</p>
+      <p class="track-sub">Clic synchronisé</p>
+    </div>
+    <div class="track-controls">
+      <button class="btn-toggle" data-action="mute" title="Couper">M</button>
+      <input type="range" class="vol-slider" min="0" max="100" value="${Math.round(metroVolume*100)}">
+    </div>
+  `;
+  trackListEl.appendChild(row);
+
+  row.querySelector('[data-action="mute"]').addEventListener('click', () => {
+    metroMuted = !metroMuted;
+    applyMixState();
+  });
+  row.querySelector('.vol-slider').addEventListener('input', (e) => {
+    metroVolume = e.target.value / 100;
+    if(metroGain) metroGain.gain.value = metroMuted ? 0 : metroVolume;
+  });
+
+  const settings = document.createElement('div');
+  settings.className = 'metro-settings';
+  settings.innerHTML = `
+    <div class="field">
+      <label>BPM</label>
+      <input type="number" id="bpmInput" value="${bpm}" min="30" max="300" step="1">
+    </div>
+    <div class="field">
+      <label>Décalage (s)</label>
+      <input type="number" id="offsetInput" value="${beatOffset}" min="-5" max="5" step="0.01">
+    </div>
+    <div class="field">
+      <label>Temps / mesure</label>
+      <input type="number" id="beatsInput" value="${beatsPerBar}" min="1" max="12" step="1">
+    </div>
+  `;
+  trackListEl.appendChild(settings);
+
+  document.getElementById('bpmInput').addEventListener('change', (e) => {
+    bpm = Math.max(30, Math.min(300, Number(e.target.value) || DEFAULT_BPM));
+    e.target.value = bpm;
+    if(isPlaying) rescheduleMetronome();
+  });
+  document.getElementById('offsetInput').addEventListener('change', (e) => {
+    beatOffset = Number(e.target.value) || 0;
+    if(isPlaying) rescheduleMetronome();
+  });
+  document.getElementById('beatsInput').addEventListener('change', (e) => {
+    beatsPerBar = Math.max(1, Math.min(12, Number(e.target.value) || 4));
+    e.target.value = beatsPerBar;
+  });
+}
+
+function applyMixState(){
+  soloActive = tracks.some(t => t.soloed) || metroSoloed;
+
+  tracks.forEach(t => {
+    const row = document.getElementById('row-' + t.id);
+    const audible = soloActive ? t.soloed : !t.muted;
+    if(t.audioEl) t.audioEl.muted = !audible;
+    row.classList.toggle('is-muted', !audible);
+    row.querySelector('[data-action="mute"]').classList.toggle('active-mute', t.muted);
+    row.querySelector('[data-action="solo"]').classList.toggle('active-solo', t.soloed);
+  });
+
+  const metroRow = document.getElementById('row-metro');
+  const metroAudible = soloActive ? metroSoloed : !metroMuted;
+  if(metroGain) metroGain.gain.value = metroAudible ? metroVolume : 0;
+  metroRow.classList.toggle('is-muted', !metroAudible);
+  metroRow.querySelector('[data-action="mute"]').classList.toggle('active-mute', metroMuted);
+}
+
+// ---------- Chargement d'un morceau ----------
+let currentSong = 0;
+
+function registerDuration(audioEl){
+  audioEl.addEventListener('loadedmetadata', () => {
+    if(audioEl.duration > duration){
+      duration = audioEl.duration;
+      document.getElementById('timeTotal').textContent = fmtTime(duration);
+    }
+  });
+}
+
+function loadSong(index){
+  if(isPlaying) stopPlayback();
+  tracks.forEach(t => { if(t.audioEl){ t.audioEl.pause(); t.audioEl.removeAttribute('src'); t.audioEl.load(); } });
+  tracks.length = 0;
+  trackListEl.innerHTML = '';
+
+  currentSong = index;
+  const song = SONGS[index];
+  position = 0; duration = 0;
+  bpm = song.bpm; beatOffset = song.offset;
+  metroSoloed = false;
+
+  document.getElementById('songTitle').textContent = song.title;
+  document.getElementById('songMeta').textContent = song.meta + ' · ' + song.bpm + ' bpm';
+  document.getElementById('timeTotal').textContent = '0:00';
+  updateProgressUI(0);
+  document.querySelectorAll('.song-pill').forEach((el, i) => el.classList.toggle('active', i === index));
+
+  STEM_DEFS.forEach(def => {
+    const audioEl = new Audio('songs/' + song.folder + '/' + def.file);
+    audioEl.preload = 'auto';
+    const t = { id: def.id, label: def.label, audioEl, muted: false, soloed: false, volume: 1, removable: false };
+    tracks.push(t);
+    renderTrack(t);
+    registerDuration(audioEl);
+  });
+
+  renderMetroRow();
+  applyMixState();
+}
+
+const songsNavEl = document.getElementById('songsNav');
+SONGS.forEach((song, i) => {
+  const b = document.createElement('button');
+  b.className = 'song-pill';
+  b.innerHTML = '<span class="num">' + song.num + '</span>' + song.title;
+  b.addEventListener('click', () => { if(i !== currentSong) loadSong(i); });
+  songsNavEl.appendChild(b);
+});
+
+// ---------- Ajout d'une piste locale ----------
+document.getElementById('addTrackBtn').addEventListener('click', () => {
+  document.getElementById('fileInput').click();
+});
+document.getElementById('fileInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const url = URL.createObjectURL(file);
+  const audioEl = new Audio(url);
+  audioEl.preload = 'auto';
+  const t = { id: 'mydrums-' + Date.now(), label: 'Ma batterie — ' + file.name, audioEl, muted: false, soloed: false, volume: 1, removable: true };
+  tracks.push(t);
+  renderTrack(t);
+  applyMixState();
+  registerDuration(audioEl);
+  if(isPlaying){
+    audioEl.currentTime = transportTime();
+    audioEl.play().catch(()=>{});
+  }
+});
+
+// ---------- Transport ----------
+const playBtn = document.getElementById('playBtn');
+const progressFill = document.getElementById('progressFill');
+const progressWrap = document.getElementById('progressWrap');
+const timeNowEl = document.getElementById('timeNow');
+
+function startPlayback(){
+  ensureAudioCtx();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+
+  playStartCtxTime = audioCtx.currentTime;
+  playStartOffset = position;
+
+  tracks.forEach(t => {
+    if(!t.audioEl) return;
+    try{
+      t.audioEl.currentTime = position;
+      t.audioEl.play().catch(()=>{});
+    }catch(e){}
+  });
+
+  isPlaying = true;
+  playBtn.textContent = '❚❚';
+  rescheduleMetronome();
+  startMetroScheduler();
+  loop();
+}
+
+function stopPlayback(){
+  position = transportTime();
+  isPlaying = false;
+  playBtn.textContent = '▶';
+  tracks.forEach(t => { if(t.audioEl) t.audioEl.pause(); });
+  if(audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+  stopMetroScheduler();
+  if(rafId) cancelAnimationFrame(rafId);
+}
+
+playBtn.addEventListener('click', () => {
+  if(isPlaying) stopPlayback(); else startPlayback();
+});
+
+function seekTo(fraction){
+  const newPos = Math.max(0, Math.min(duration, fraction * duration));
+  position = newPos;
+  tracks.forEach(t => { if(t.audioEl) t.audioEl.currentTime = newPos; });
+  if(isPlaying){
+    playStartCtxTime = audioCtx.currentTime;
+    playStartOffset = newPos;
+    rescheduleMetronome();
+  }
+  updateProgressUI(newPos);
+}
+
+function handleSeek(clientX){
+  const rect = progressWrap.getBoundingClientRect();
+  const frac = (clientX - rect.left) / rect.width;
+  seekTo(Math.max(0, Math.min(1, frac)));
+}
+progressWrap.addEventListener('pointerdown', (e) => {
+  handleSeek(e.clientX);
+  const move = (ev) => handleSeek(ev.clientX);
+  const up = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+});
+
+function updateProgressUI(t){
+  const frac = duration > 0 ? t / duration : 0;
+  progressFill.style.width = (frac * 100) + '%';
+  timeNowEl.textContent = fmtTime(t);
+}
+
+function loop(){
+  if(!isPlaying) return;
+  const t = transportTime();
+
+  if(duration > 0 && t >= duration){
+    position = 0;
+    stopPlayback();
+    updateProgressUI(0);
+    return;
+  }
+
+  updateProgressUI(t);
+
+  tracks.forEach(track => {
+    const el = track.audioEl;
+    if(!el || el.readyState < 2) return;
+    if(Math.abs(el.currentTime - t) > 0.1){
+      el.currentTime = t;
+    }
+  });
+
+  rafId = requestAnimationFrame(loop);
+}
+
+// ---------- Métronome : scheduler ----------
+function clickSound(ctxTime, accent){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'square';
+  osc.frequency.value = accent ? 1600 : 1000;
+  gain.gain.setValueAtTime(0.0001, ctxTime);
+  gain.gain.exponentialRampToValueAtTime(accent ? 1 : 0.6, ctxTime + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctxTime + 0.05);
+  osc.connect(gain);
+  gain.connect(metroGain);
+  osc.start(ctxTime);
+  osc.stop(ctxTime + 0.06);
+}
+
+function rescheduleMetronome(){
+  const beatInterval = 60 / bpm;
+  const t = transportTime();
+  let n = Math.ceil((t - beatOffset) / beatInterval);
+  if(n < 0) n = 0;
+  nextBeatIndex = n;
+  const nextBeatSongTime = beatOffset + n * beatInterval;
+  nextClickCtxTime = audioCtx.currentTime + (nextBeatSongTime - t);
+}
+
+function metroSchedulerTick(){
+  if(!isPlaying) return;
+  const beatInterval = 60 / bpm;
+  while(nextClickCtxTime < audioCtx.currentTime + SCHEDULE_AHEAD){
+    const accent = beatsPerBar > 0 && (nextBeatIndex % beatsPerBar === 0);
+    clickSound(nextClickCtxTime, accent);
+    nextClickCtxTime += beatInterval;
+    nextBeatIndex++;
+  }
+}
+
+function startMetroScheduler(){
+  stopMetroScheduler();
+  metroSchedulerId = setInterval(metroSchedulerTick, SCHEDULER_INTERVAL);
+}
+function stopMetroScheduler(){
+  if(metroSchedulerId){ clearInterval(metroSchedulerId); metroSchedulerId = null; }
+}
+
+loadSong(0);
+</script>
+
+</body>
+</html>
