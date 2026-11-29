@@ -309,7 +309,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 }
 .pop-moves{display:flex;flex-wrap:wrap;gap:6px 3px;justify-content:center}
 .mv{display:flex;align-items:center;justify-content:center}
-.mv svg{width:50px;height:auto;display:block}
+.mv svg{width:65px;height:auto;display:block}
 
 /* ── MENU ── */
 .menu-ov{
@@ -1069,11 +1069,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .fig-cap{font-size:10.5px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.06em}
 .fig-formula-h{font-size:10.5px;font-weight:800;color:var(--mid);text-transform:uppercase;
   letter-spacing:.06em;margin-bottom:-4px}
-.fig-moves{display:flex;flex-wrap:wrap;gap:6px}
-.fig-mv{min-width:34px;height:34px;padding:0 9px;display:inline-flex;align-items:center;
-  justify-content:center;background:var(--page);border-radius:8px;
-  font-size:15px;font-weight:800;color:var(--dark);letter-spacing:.02em}
-.fig-mv sup{font-size:.65em;vertical-align:super;line-height:0;margin-left:1px}
+.fig-pop{justify-content:flex-start;gap:6px 2px}
 .fig-err{font-size:12.5px;color:#C6521A;background:#FFE3D9;border-radius:8px;padding:8px 10px;line-height:1.4}
 .mission-inline-link{color:var(--ref-text);font-weight:800;text-decoration:underline;cursor:pointer}
 .phrase-item{font-size:14px;font-style:italic;color:var(--mid);padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)}
@@ -5846,7 +5842,7 @@ function figCard(f, col){
     <div class="fig-desc">${f.description||''}</div>
     ${views}
     <div class="fig-formula-h">Formule · ${toks.length} mouvement${toks.length>1?'s':''}</div>
-    <div class="fig-moves">${toks.map(t=>`<span class="fig-mv">${fmt(t)}</span>`).join('')}</div>
+    <div class="pop-moves fig-pop">${buildMovesHTML(f.formule)}</div>
   </div>`;
 }
 
