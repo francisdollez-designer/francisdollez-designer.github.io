@@ -309,7 +309,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 }
 .pop-moves{display:flex;flex-wrap:wrap;gap:6px 3px;justify-content:center}
 .mv{display:flex;align-items:center;justify-content:center}
-.mv svg{width:65px;height:auto;display:block}
+.mv svg{width:50px;height:auto;display:block}
 
 /* ── MENU ── */
 .menu-ov{
@@ -1042,6 +1042,39 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .menu-icon .news-dot{top:-2px;right:-2px}
 .header-nav-icon .news-dot{top:-2px;right:-2px}
 .burger .news-dot{top:2px;right:2px;border-color:var(--page)}
+
+/* ── FIGURES ── */
+.fig-intro{font-size:13px;color:var(--mid);line-height:1.6;margin:2px 2px 14px}
+.fig-intro b{color:var(--dark);font-weight:800}
+.fig-key{white-space:nowrap}
+.fig-dot{display:inline-block;width:11px;height:11px;border-radius:50%;
+  border:1.5px solid rgba(0,0,0,.2);vertical-align:-1px;margin-right:4px}
+.fig-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.fig-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.fig-grid{grid-template-columns:repeat(3,1fr)}}
+.fig-card{background:var(--bg);border-radius:var(--r);padding:16px;
+  display:flex;flex-direction:column;gap:12px}
+.fig-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fig-name{font-size:17px;font-weight:800;color:var(--dark);line-height:1.25}
+.fig-chip{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  padding:4px 10px;border-radius:20px;flex-shrink:0}
+.fig-chip.facile{background:#E1F6E4;color:#1E9A47}
+.fig-chip.moyen{background:#DDEBFF;color:#1D6FE0}
+.fig-chip.avance{background:#FFE3D9;color:#C6521A}
+.fig-desc{font-size:13px;color:var(--mid);line-height:1.5;margin-top:-4px}
+.fig-views{display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:var(--page);border-radius:10px;padding:12px 8px 10px}
+.fig-view{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.fig-view svg{width:100%;max-width:150px;height:auto;display:block}
+.fig-cap{font-size:10.5px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.06em}
+.fig-formula-h{font-size:10.5px;font-weight:800;color:var(--mid);text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:-4px}
+.fig-moves{display:flex;flex-wrap:wrap;gap:6px}
+.fig-mv{min-width:34px;height:34px;padding:0 9px;display:inline-flex;align-items:center;
+  justify-content:center;background:var(--page);border-radius:8px;
+  font-size:15px;font-weight:800;color:var(--dark);letter-spacing:.02em}
+.fig-mv sup{font-size:.65em;vertical-align:super;line-height:0;margin-left:1px}
+.fig-err{font-size:12.5px;color:#C6521A;background:#FFE3D9;border-radius:8px;padding:8px 10px;line-height:1.4}
 .mission-inline-link{color:var(--ref-text);font-weight:800;text-decoration:underline;cursor:pointer}
 .phrase-item{font-size:14px;font-style:italic;color:var(--mid);padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)}
 .phrase-item:last-child{border-bottom:none;padding-bottom:0}
@@ -1124,6 +1157,9 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
       <button class="menu-link" data-view="app" onclick="goPage('app')">
         <span class="menu-label"><span class="menu-icon" style="background:#5DA8FF26;color:#1D6FE0"><svg viewBox="0 0 24 24" fill="none"><path d="M17.895 3.553C17.8118 3.38684 17.6841 3.24711 17.526 3.14944C17.3679 3.05177 17.1858 3.00003 17 3H6.99998C6.62098 3 6.27498 3.214 6.10498 3.553L2.10498 11.553C2.03546 11.6919 1.99927 11.8451 1.99927 12.0005C1.99927 12.1559 2.03546 12.3091 2.10498 12.448L6.10498 20.448C6.27498 20.786 6.62098 21 6.99998 21H17C17.379 21 17.725 20.786 17.895 20.447L21.895 12.447C21.9645 12.3081 22.0007 12.1549 22.0007 11.9995C22.0007 11.8441 21.9645 11.6909 21.895 11.552L17.895 3.553ZM19.382 11H11.618L8.61798 5H16.382L19.382 11ZM4.11798 12L6.99998 6.236L9.88198 12L6.99998 17.764L4.11798 12ZM16.382 19H8.61798L11.618 13H19.382L16.382 19V19Z" fill="currentColor"/></svg></span>Résolution</span>
       </button>
+      <button class="menu-link" data-view="figures" onclick="goPage('figures')">
+        <span class="menu-label"><span class="menu-icon" style="background:#F25D7B26;color:#D63F5E"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/></svg></span>Figures</span>
+      </button>
       <button class="menu-link" data-view="nouveautes" onclick="goPage('nouveautes')">
         <span class="menu-label"><span class="menu-icon" style="background:#F2D35D26;color:#B98A00"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.4 8.5L21 9.3L16.2 13.8L17.5 20.3L12 17L6.5 20.3L7.8 13.8L3 9.3L9.6 8.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="news-dot" data-news-dot></span></span>Nouveautés</span>
       </button>
@@ -1198,6 +1234,9 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
       </button>
       <button class="header-nav-link" data-view="beginner" onclick="goPage('beginner')" style="display:none">
         <span class="header-nav-icon" style="background:#58DB7426;color:#1E9A47"><svg viewBox="0 0 24 24" fill="none"><path d="M21.406 6.08601L12.406 2.08601C12.278 2.02914 12.1395 1.99976 11.9995 1.99976C11.8595 1.99976 11.721 2.02914 11.593 2.08601L2.593 6.08601C2.573 6.09501 2.559 6.11001 2.539 6.12101C2.511 6.13501 2.481 6.14401 2.455 6.16101C2.433 6.17601 2.416 6.19501 2.395 6.21101C2.3219 6.26533 2.25779 6.3308 2.205 6.40501C2.185 6.43301 2.164 6.45801 2.146 6.48601C2.11624 6.53886 2.09082 6.59404 2.07 6.65101C2.061 6.67801 2.047 6.70301 2.039 6.73001C2.01389 6.81784 2.00077 6.90866 2 7.00001V17C2 17.396 2.232 17.753 2.594 17.914L11.594 21.914C11.724 21.972 11.862 22 12 22C12.1392 21.9964 12.2762 21.9637 12.402 21.904L12.406 21.914L21.406 17.914C21.5829 17.8356 21.7332 17.7074 21.8386 17.5452C21.9441 17.3829 22.0002 17.1935 22 17V7.00001C22.0002 6.8065 21.9441 6.61711 21.8386 6.45485C21.7332 6.2926 21.5829 6.16446 21.406 6.08601V6.08601ZM12 4.09501L18.538 7.00001L12 9.90501L10.692 9.32401L5.463 7.00001L12 4.09501ZM4 16.351V8.53901L11 11.65V19.461L4 16.351ZM13 19.461V11.65L20 8.53901V16.351L13 19.461Z" fill="currentColor"/></svg></span>Méthode débutant
+      </button>
+      <button class="header-nav-link" data-view="figures" onclick="goPage('figures')">
+        <span class="header-nav-icon" style="background:#F25D7B26;color:#D63F5E"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/></svg></span>Figures
       </button>
       <button class="header-nav-link" data-view="nouveautes" onclick="goPage('nouveautes')">
         <span class="header-nav-icon" style="background:#F2D35D26;color:#B98A00"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.4 8.5L21 9.3L16.2 13.8L17.5 20.3L12 17L6.5 20.3L7.8 13.8L3 9.3L9.6 8.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="news-dot" data-news-dot></span></span>Nouveautés
@@ -5550,6 +5589,7 @@ const ICON_GEAR = `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" 
 const ICON_HOME = `<svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICON_TROPHY = `<svg viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 1.5 4.5 4 5M17 5h3a1 1 0 0 1 1 1c0 2.5-1.5 4.5-4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICON_STATS = `<svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M4 19V6M4 19l5-6 4 3 6-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_PATTERN = `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>`;
 const ICON_SPARKLE = `<svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.4 8.5L21 9.3L16.2 13.8L17.5 20.3L12 17L6.5 20.3L7.8 13.8L3 9.3L9.6 8.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const VIEW_ICONS = {
@@ -5561,13 +5601,14 @@ const VIEW_ICONS = {
   app:      { icon: ICON_CUBE,  bg:'#5DA8FF26', fg:'#1D6FE0' },
   settings: { icon: ICON_GEAR,  bg:'#B3B3B326', fg:'#6B6B6B' },
   nouveautes: { icon: ICON_SPARKLE, bg:'#F2D35D26', fg:'#B98A00' },
+  figures:  { icon: ICON_PATTERN,  bg:'#F25D7B26', fg:'#D63F5E' },
 };
 
 function updateHeader(){
   const titles = {
     home:'Accueil', app:'Résolution', mission:'Missions', stats:'Stats',
     settings:'Paramètres', beginner:'Méthode débutant', chrono:'Chrono',
-    nouveautes:'Nouveautés'
+    nouveautes:'Nouveautés', figures:'Figures'
   };
   const t = titles[curView] || 'Cubiks';
   const v = VIEW_ICONS[curView] || VIEW_ICONS.app;
@@ -5602,6 +5643,7 @@ function goPage(view){
   else if(view==='app') renderAppTab();
   else if(view==='settings') renderSettingsPage();
   else if(view==='nouveautes') renderNouveautesPage();
+  else if(view==='figures') renderFiguresPage();
   else if(view==='beginner') renderBeginnerPage();
   else if(view==='chrono'){
     chronoTab = 'timer';
@@ -5668,6 +5710,171 @@ function renderSettingsPage(){
   </div>`;
   m.querySelectorAll('.col-btn').forEach(b =>
     b.classList.toggle('active', b.dataset.c.toLowerCase() === REF.toLowerCase()));
+  m.scrollTop = 0;
+}
+
+// ══════════════════════════════════════════════════════
+//  FIGURES — motifs à reproduire sur un 3x3, décrits dans figures.json
+//  Chaque figure = un nom, une phrase, une formule. Le cube est calculé à
+//  partir de la formule par un mini-simulateur (54 stickers), puis dessiné
+//  en 3D isométrique : le dessin ne peut donc jamais contredire la formule.
+// ══════════════════════════════════════════════════════
+let FIGS = null;
+
+// Repère : x = droite (R), y = haut (U), z = devant (F). Chaque sticker = position + normale + couleur d'origine.
+const FIG_AXES = { U:[0,1,0], D:[0,-1,0], R:[1,0,0], L:[-1,0,0], F:[0,0,1], B:[0,0,-1] };
+// Pour chaque mouvement : face qui donne le sens de rotation + test « ce sticker est dans la tranche ».
+const FIG_LAYERS = {
+  U:['U',p=>p[1]===1],  D:['D',p=>p[1]===-1],
+  R:['R',p=>p[0]===1],  L:['L',p=>p[0]===-1],
+  F:['F',p=>p[2]===1],  B:['B',p=>p[2]===-1],
+  M:['L',p=>p[0]===0],  E:['D',p=>p[1]===0],  S:['F',p=>p[2]===0],
+  u:['U',p=>p[1]>=0],   d:['D',p=>p[1]<=0],
+  r:['R',p=>p[0]>=0],   l:['L',p=>p[0]<=0],
+  f:['F',p=>p[2]>=0],   b:['B',p=>p[2]<=0],
+  x:['R',()=>true],     y:['U',()=>true],     z:['F',()=>true],
+};
+
+// Rotation de 90° dans le sens horaire (vu de l'extérieur de la face d'axe a).
+function figRot(v, a){
+  const cx=a[1]*v[2]-a[2]*v[1], cy=a[2]*v[0]-a[0]*v[2], cz=a[0]*v[1]-a[1]*v[0];
+  const d=a[0]*v[0]+a[1]*v[1]+a[2]*v[2];
+  return [-cx+a[0]*d, -cy+a[1]*d, -cz+a[2]*d];
+}
+
+function figSolved(){
+  const st=[];
+  for(const x of [-1,0,1]) for(const y of [-1,0,1]) for(const z of [-1,0,1])
+    for(const f in FIG_AXES){
+      const n=FIG_AXES[f];
+      if(x*n[0]+y*n[1]+z*n[2]===1) st.push({p:[x,y,z], n:n.slice(), c:f});
+    }
+  return st;
+}
+
+function figTokens(formula){
+  return String(formula||'').replace(/[’‘]/g,"'").trim().split(/\s+/).filter(Boolean);
+}
+
+// Applique une formule sur un état ; lève une erreur si un mouvement est inconnu.
+function figApply(st, formula){
+  for(let tok of figTokens(formula)){
+    tok = tok.replace(/^([UDRLFB])w/, (_,f)=>f.toLowerCase());          // Rw -> r
+    const m = tok.match(/^([UDRLFBMESudrlfbxyz])(2|')?$/);
+    if(!m) throw new Error('Mouvement inconnu : ' + tok);
+    const [axName, test] = FIG_LAYERS[m[1]];
+    const a = FIG_AXES[axName];
+    const n = m[2]==='2' ? 2 : m[2]==="'" ? 3 : 1;
+    for(let i=0;i<n;i++)
+      st = st.map(s => test(s.p) ? {p:figRot(s.p,a), n:figRot(s.n,a), c:s.c} : s);
+  }
+  return st;
+}
+
+// Lit une face comme on la voit de l'extérieur (3 lignes de 3 lettres) :
+// U vue de dessus (derrière en haut), D vue de dessous (devant en haut), les autres de face.
+function figFace(st, f){
+  const n=FIG_AXES[f], map=new Map();
+  for(const s of st) if(s.n[0]===n[0] && s.n[1]===n[1] && s.n[2]===n[2]) map.set(s.p.join(','), s.c);
+  const pos=(r,c)=>
+    f==='U' ? [c-1, 1, r-1] : f==='D' ? [c-1,-1, 1-r] :
+    f==='F' ? [c-1, 1-r, 1] : f==='B' ? [1-c, 1-r,-1] :
+    f==='R' ? [1, 1-r, 1-c] : [-1, 1-r, c-1];
+  return [0,1,2].map(r => [0,1,2].map(c => map.get(pos(r,c).join(','))));
+}
+
+// Couleurs : on reprend exactement le schéma choisi dans l'app (couleur de référence dessus).
+const FIG_OPP = { '#ffcc41':'#ffffff', '#ffffff':'#FFCC41', '#e92929':'#FF9A1F',
+                  '#ff9a1f':'#E92929', '#08e326':'#0094FE', '#0094fe':'#08E326' };
+const FIG_NAMES = { '#ffcc41':'Jaune', '#ffffff':'Blanc', '#e92929':'Rouge',
+                    '#ff9a1f':'Orange', '#08e326':'Vert', '#0094fe':'Bleu' };
+function figColors(){
+  const key = Object.keys(COLOR_SCHEMES).find(k => k.toLowerCase()===String(REF).toLowerCase()) || '#FFCC41';
+  const sch = COLOR_SCHEMES[key];
+  return {
+    U:REF, D:FIG_OPP[key.toLowerCase()], F:sch.front, B:sch.back, L:sch.left, R:sch.right,
+    topName:FIG_NAMES[key.toLowerCase()], frontName:FIG_NAMES[sch.front.toLowerCase()],
+    frontHex:sch.front,
+  };
+}
+
+// Dessin isométrique : dessus (U), face de gauche (F) et face de droite (R) de l'état fourni.
+function figIsoSVG(st, col){
+  const U=20, K=0.8660254, h=0.44;
+  const P=(X,Y,Z)=>[(X-Z)*K*U, (X+Z)*0.5*U - Y*U];
+  const poly=(pts,fill,extra)=>`<polygon points="${pts.map(q=>P(...q).map(v=>v.toFixed(2)).join(',')).join(' ')}" fill="${fill}" ${extra||''}/>`;
+  let o='';
+  // volume du cube (silhouette sombre : fait office de joints entre les stickers)
+  o+=poly([[-1.5,1.5,-1.5],[1.5,1.5,-1.5],[1.5,-1.5,-1.5],[1.5,-1.5,1.5],[-1.5,-1.5,1.5],[-1.5,1.5,1.5]],
+          '#1d1d1f','stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"');
+  const stick=(pts,letter)=>poly(pts,col[letter],`stroke="${col[letter]}" stroke-width="1.1" stroke-linejoin="round"`);
+  const gU=figFace(st,'U'), gF=figFace(st,'F'), gR=figFace(st,'R');
+  for(let r=0;r<3;r++) for(let c=0;c<3;c++){
+    const cu=c-1, rz=r-1, ry=1-r, rzR=1-c;
+    o+=stick([[cu-h,1.5,rz-h],[cu+h,1.5,rz-h],[cu+h,1.5,rz+h],[cu-h,1.5,rz+h]], gU[r][c]);
+    o+=stick([[cu-h,ry+h,1.5],[cu+h,ry+h,1.5],[cu+h,ry-h,1.5],[cu-h,ry-h,1.5]], gF[r][c]);
+    o+=stick([[1.5,ry+h,rzR+h],[1.5,ry+h,rzR-h],[1.5,ry-h,rzR-h],[1.5,ry-h,rzR+h]], gR[r][c]);
+  }
+  // ombrage léger pour donner du volume aux deux faces latérales
+  o+=poly([[-1.5,1.5,1.5],[1.5,1.5,1.5],[1.5,-1.5,1.5],[-1.5,-1.5,1.5]],'#000','opacity=".05"');
+  o+=poly([[1.5,1.5,1.5],[1.5,1.5,-1.5],[1.5,-1.5,-1.5],[1.5,-1.5,1.5]],'#000','opacity=".14"');
+  return `<svg viewBox="-56 -64 112 128" xmlns="http://www.w3.org/2000/svg" role="img">${o}</svg>`;
+}
+
+// Niveau déduit de la formule : demi-tours seuls = facile ; ≤10 mouvements = moyen ; sinon avancé.
+function figLevel(formula){
+  const t=figTokens(formula);
+  if(t.length && t.every(x=>x.endsWith('2'))) return {k:'facile', label:'Facile'};
+  return t.length<=10 ? {k:'moyen', label:'Moyen'} : {k:'avance', label:'Avancé'};
+}
+
+function figCard(f, col){
+  const toks=figTokens(f.formule), lvl=figLevel(f.formule);
+  let views='';
+  try {
+    const st=figApply(figSolved(), f.formule);
+    const back=figApply(st, "x2 y'");     // cube retourné : on découvre dessous, gauche et derrière
+    views=`<div class="fig-views">
+      <div class="fig-view">${figIsoSVG(st,col)}<span class="fig-cap">Vue de face</span></div>
+      <div class="fig-view">${figIsoSVG(back,col)}<span class="fig-cap">Cube retourné</span></div>
+    </div>`;
+  } catch(e){
+    views=`<div class="fig-err">⚠ Formule non reconnue (${e.message}). Vérifie l'écriture dans figures.json.</div>`;
+  }
+  return `<div class="fig-card">
+    <div class="fig-top"><div class="fig-name">${f.nom}</div><span class="fig-chip ${lvl.k}">${lvl.label}</span></div>
+    <div class="fig-desc">${f.description||''}</div>
+    ${views}
+    <div class="fig-formula-h">Formule · ${toks.length} mouvement${toks.length>1?'s':''}</div>
+    <div class="fig-moves">${toks.map(t=>`<span class="fig-mv">${fmt(t)}</span>`).join('')}</div>
+  </div>`;
+}
+
+async function renderFiguresPage(){
+  const m=document.getElementById('main');
+  if(!FIGS){
+    m.innerHTML = `<div class="loading"><div class="spinner"></div>Chargement…</div>`;
+    try {
+      const r = await fetch('figures.json', { cache: 'no-store' });
+      if(!r.ok) throw new Error(r.status);
+      FIGS = await r.json();
+    } catch(e){
+      m.innerHTML = `<div class="loading" style="flex-direction:column;gap:8px;color:#e55">
+        <span>⚠ figures.json introuvable</span>
+        <span style="font-size:11px;color:#aaa">Placez figures.json dans le même dossier que index.html</span>
+      </div>`;
+      return;
+    }
+  }
+  if(curView !== 'figures') return;   // la vue a changé pendant le chargement
+
+  const col=figColors();
+  const list=(FIGS.figures||[]);
+  const dot=hex=>`<span class="fig-dot" style="background:${hex}"></span>`;
+  m.innerHTML = `<div class="section-wrap" style="padding-top:6px">
+    <div class="fig-intro">Pars d'un cube résolu, tenu comme sur les dessins : <span class="fig-key">${dot(col.U)}<b>${col.topName} dessus</b></span>, <span class="fig-key">${dot(col.frontHex)}<b>${col.frontName} devant</b></span>. Applique la formule, puis compare.</div>
+    <div class="fig-grid">${list.map(f=>figCard(f,col)).join('')}</div>
+  </div>`;
   m.scrollTop = 0;
 }
 
@@ -8606,6 +8813,7 @@ function setRef(btn){
   renderNavCubes();
   if(curView==='app') renderAppTab();
   else if(curView==='settings') renderSettingsPage();
+  else if(curView==='figures') renderFiguresPage();
 }
 
 // ══════════════════════════════════════════════════════

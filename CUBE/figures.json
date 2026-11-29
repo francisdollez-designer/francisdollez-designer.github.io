@@ -1,0 +1,60 @@
+{
+  "_a_propos": "Bibliothèque des figures de la page Figures. Pour en ajouter une, il suffit d'écrire son nom, une phrase de description et sa formule (notation standard, à appliquer depuis un cube résolu) : l'app calcule et dessine le cube toute seule. Le niveau (Facile / Moyen / Avancé) est déduit de la formule : uniquement des demi-tours = Facile, 10 mouvements ou moins = Moyen, au-delà = Avancé.",
+
+  "figures": [
+    {
+      "id": "damier",
+      "nom": "Le damier",
+      "description": "Chaque face devient un damier de sa couleur et de la couleur opposée.",
+      "formule": "R2 L2 U2 D2 F2 B2"
+    },
+    {
+      "id": "deux-damiers",
+      "nom": "Deux damiers",
+      "description": "Dessus, dessous, gauche et droite restent unis, devant et derrière passent en damier.",
+      "formule": "U2 R2 U2 L2 R2 U2 R2 D2"
+    },
+    {
+      "id": "croix",
+      "nom": "Les croix",
+      "description": "Quatre faces affichent une croix de leur couleur sur fond de la couleur opposée, les deux autres sont en damier.",
+      "formule": "U2 B2 F2 U2 R2 B2 F2 R2"
+    },
+    {
+      "id": "quatre-taches",
+      "nom": "Quatre taches",
+      "description": "Dessus et dessous restent unis. Chaque côté porte un point de sa couleur sur fond de la couleur opposée.",
+      "formule": "F2 B2 U D' R2 L2 U D'"
+    },
+    {
+      "id": "six-taches",
+      "nom": "Six taches",
+      "description": "Sur chaque face, le centre est entouré d'une seule autre couleur : six points, un par face.",
+      "formule": "U D' R L' F B' U D'"
+    },
+    {
+      "id": "tetris",
+      "nom": "Tetris",
+      "description": "Des blocs de couleurs qui rappellent les pièces du jeu Tetris.",
+      "formule": "L R F B U' D' L' R'"
+    },
+    {
+      "id": "cube-dans-le-cube",
+      "nom": "Le cube dans le cube",
+      "description": "Un petit cube de 2×2 apparaît dans un coin, comme s'il était emboîté dans le grand.",
+      "formule": "F L F U' R U F2 L2 U' L' B D' B' L2 U"
+    },
+    {
+      "id": "rayures-verticales",
+      "nom": "Rayures verticales",
+      "description": "Dessus et dessous restent unis. Chaque côté se couvre de trois bandes verticales de trois couleurs.",
+      "formule": "F U F R L2 B D' R D2 L D' B R2 L F U F"
+    },
+    {
+      "id": "superflip",
+      "nom": "Le superflip",
+      "description": "Les 8 coins sont à leur place, mais les 12 arêtes sont retournées. Il faut au moins 20 mouvements pour y arriver.",
+      "formule": "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2"
+    }
+  ]
+}

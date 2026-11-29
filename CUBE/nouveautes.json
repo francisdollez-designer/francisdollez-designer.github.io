@@ -2,6 +2,13 @@
   "_a_propos": "Journal des mises à jour de Cubiks. Ajoute une entrée en haut du tableau 'entrees' pour qu'elle apparaisse en premier dans la page Nouveautés. Types possibles : 'feature' (nouveauté), 'fix' (correction), 'amelioration' (amélioration).",
 
   "entrees": [
+    {
+      "id": "2026-11-figures-page",
+      "date": "2026-11-29",
+      "titre": "Nouvelle page Figures",
+      "description": "Des figures sympas à reproduire sur un 3×3 : damier, croix, cube dans le cube, superflip… Pour chacune, le cube obtenu vu des deux côtés et la formule à appliquer depuis un cube résolu.",
+      "type": "feature"
+    },
     
     {
       "id": "2026-08-icones mouvement",
