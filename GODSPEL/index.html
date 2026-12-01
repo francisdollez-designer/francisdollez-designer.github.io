@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Set Gospel de Noël — Partage groupe</title>
+<title>Noël — De Bethléem à aujourd'hui</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #FAF7F1;
@@ -14,22 +14,17 @@
     --panel-alt: #F4EEE2;
     --border: #E7DFCD;
     --ink: #241F1A;
-    --muted: #8C8271;
+    --muted: #7F7565;
     --accent: #AD7A24;
     --accent-soft: #F3E5C4;
-    --ready: #3E8F5C;
-    --ready-soft: #E1F2E6;
-    --pending: #B8793A;
-    --pending-soft: #FBEFDE;
     --radius: 12px;
     --maxw: 680px;
   }
 
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
+  *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   body{
-    margin:0;
+    margin: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: 'Work Sans', -apple-system, sans-serif;
@@ -39,210 +34,151 @@
   }
 
   h1, h2, .song-title{ font-family: 'Fraunces', Georgia, serif; }
-  .mono{ font-family: 'JetBrains Mono', monospace; }
 
-  /* ---------- Hero ---------- */
+  /* ---------- En-tête ---------- */
   .hero{
-    padding: 40px 24px 26px;
     max-width: var(--maxw);
     margin: 0 auto;
+    padding: 40px 24px 10px;
   }
   .hero .eyebrow{
     color: var(--accent);
     font-size: 14px;
-    letter-spacing: 0.02em;
-    margin: 0 0 10px;
     font-weight: 700;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
+    margin: 0 0 10px;
   }
   .hero h1{
     font-size: clamp(30px, 6vw, 44px);
     font-weight: 600;
     line-height: 1.15;
-    margin: 0 0 14px;
+    margin: 0 0 12px;
   }
   .hero p{
     color: var(--muted);
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.55;
     margin: 0;
-    max-width: 54ch;
   }
 
-  /* ---------- Sticky nav ---------- */
-  .nav{
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(250,247,241,0.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    max-width: var(--maxw);
-    margin: 0 auto;
-    flex-wrap: wrap;
-  }
-  .nav-progress{ font-size: 14px; color: var(--muted); white-space: nowrap; }
-  .nav-progress strong{ color: var(--ready); font-size: 15px; }
-
-  /* ---------- Filter bar ---------- */
-  .filterbar{
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 14px 24px 0;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .filter-btn{
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--muted);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    transition: all 0.15s;
-  }
-  .filter-btn .count{ opacity: 0.65; font-size: 12px; }
-  .filter-btn.active{ color: #fff; font-weight: 700; }
-  .filter-btn[data-filter="all"].active{ background: var(--ink); border-color: var(--ink); }
-  .filter-btn[data-filter="ready"].active{ background: var(--ready); border-color: var(--ready); }
-  .filter-btn[data-filter="notready"].active{ background: var(--pending); border-color: var(--pending); }
-
-  /* ---------- Sections ---------- */
+  /* ---------- Parties ---------- */
   .part{
     max-width: var(--maxw);
     margin: 0 auto;
-    padding: 30px 24px 10px;
+    padding: 32px 24px 0;
+  }
+  .part-head{
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
   }
   .part-title{
-    font-size: 15px;
-    color: var(--accent);
-    margin: 0 0 4px;
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: 0.01em;
+    margin: 0;
   }
-  .part-sub{ color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .part-title .kicker{
+    display: block;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .part-count{ color: var(--muted); font-size: 14px; white-space: nowrap; }
 
-  /* ---------- Song row ---------- */
+  /* ---------- Chant ---------- */
   .song{
+    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     margin-bottom: 12px;
     overflow: hidden;
-    background: var(--panel);
-    transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .song.ready{ border-color: var(--ready); box-shadow: 0 1px 0 rgba(62,143,92,0.08); }
-
   .song-head{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
-    cursor: pointer;
-  }
-  .song-head-top{
     display: flex;
     align-items: center;
     gap: 14px;
+    padding: 16px;
+    cursor: pointer;
   }
+  .song.plain .song-head{ cursor: default; }
 
-  .song-head-right{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
   .song-num{
     font-family: 'Fraunces', serif;
-    color: var(--muted);
-    font-size: 16px;
-    width: 26px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    width: 30px;
     flex-shrink: 0;
-    padding-top: 2px;
+    text-align: center;
   }
-  .song.ready .song-num{ color: var(--ready); }
 
   .song-main{ flex: 1; min-width: 0; }
   .song-title{
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 1.3;
-    margin: 0 0 4px;
+    margin: 0 0 3px;
   }
   .song-meta{
     font-size: 14px;
     color: var(--muted);
     line-height: 1.45;
+    margin: 0 0 8px;
   }
+  .song-tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag{
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--panel-alt);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .tag.solo{ background: var(--accent-soft); border-color: #E6D3A6; }
+  .tag.tbd{ color: var(--muted); font-style: italic; background: transparent; }
 
   .song-chevron{
     flex-shrink: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     transition: transform 0.2s;
   }
   .song.open .song-chevron{ transform: rotate(180deg); }
+  .song.plain .song-chevron{ display: none; }
 
-  /* ---------- Ready toggle ---------- */
-  .ready-switch{
-    position: relative;
-    width: 46px;
-    height: 26px;
+  .song.plain{ background: transparent; border-style: dashed; }
+
+  /* ---------- Médias ---------- */
+  .song-body{ border-top: 1px solid var(--border); padding: 16px; display: none; }
+  .song.open .song-body{ display: block; }
+
+  .media-tabs{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .media-tab{
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
     border-radius: 999px;
-    background: var(--panel-alt);
     border: 1px solid var(--border);
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.2s, border-color 0.2s;
-  }
-  .ready-switch::after{
-    content: "";
-    position: absolute;
-    top: 2px; left: 2px;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.25);
-    transition: transform 0.2s;
-  }
-  .song.ready .ready-switch{ background: var(--ready); border-color: var(--ready); }
-  .song.ready .ready-switch::after{ transform: translateX(20px); }
-  .ready-label{ font-size: 14px; font-weight: 600; color: var(--pending); }
-  .song.ready .ready-label{ color: var(--ready); }
-
-  /* ---------- Grille d'accords : toujours visible, sous le header ---------- */
-  .chords-fixed{
-    padding: 2px 16px 16px 40px;
-  }
-  .chords-label{
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    background: var(--panel-alt);
     color: var(--muted);
-    margin: 0 0 8px;
+    cursor: pointer;
   }
-
-  .song-body{
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.25s ease;
-    border-top: 1px solid transparent;
-  }
-  .song.open .song-body{ border-top: 1px solid var(--border); }
-
-  .song-media{ padding: 16px; }
+  .media-tab.active{ background: var(--accent); border-color: var(--accent); color: #fff; }
 
   .video-wrap{
     position: relative;
@@ -252,70 +188,19 @@
     overflow: hidden;
     background: #000;
   }
-  .video-wrap iframe{ position: absolute; top:0; left:0; width:100%; height:100%; border: 0; }
+  .video-wrap iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-  audio{ width: 100%; height: 44px; }
-
-  /* ---------- Media tabs (vidéo / sans batterie / avec batterie / accords) ---------- */
-  .media-tabs{
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
-  .media-tab{
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--panel-alt);
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .media-tab.active{
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .media-tab.empty{ font-style: italic; opacity: 0.7; }
-  .media-pane{ display: none; }
-  .media-pane.active{ display: block; }
-
-  .placeholder-box{
-    border: 1.5px dashed var(--border);
-    border-radius: 10px;
-    padding: 24px 18px;
-    text-align: center;
-    color: var(--muted);
+  .yt-link{
+    display: inline-block;
+    margin-top: 10px;
     font-size: 14px;
-    background: var(--panel-alt);
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
   }
-  .placeholder-box strong{ display:block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  .yt-link:hover{ text-decoration: underline; }
 
-  /* ---------- Chord chart ---------- */
-  .chord-chart{ display: flex; flex-direction: column; gap: 8px; }
-  .chord-row{ display: flex; gap: 6px; flex-wrap: wrap; }
-  .chord-measure{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-    background: var(--panel-alt);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 14px;
-    min-width: 46px;
-    text-align: center;
-  }
-
-  /* ---------- Transition rows (no media) ---------- */
-  .song.plain{ background: transparent; border-style: dashed; }
-  .song.plain .song-head{ cursor: default; padding: 14px 16px; }
-  .song.plain .song-head-top{ align-items: center; }
-  .song.plain .song-title{ color: var(--muted); font-style: italic; font-weight: 500; font-size: 16px; }
+  audio{ width: 100%; height: 46px; }
 
   footer{
     max-width: var(--maxw);
@@ -326,310 +211,236 @@
     text-align: center;
   }
 
-  /* ---------- Wide layout: iPad landscape and up ---------- */
+  /* ---------- iPad paysage et grands écrans ---------- */
   @media (min-width: 900px){
     :root{ --maxw: 1080px; }
     body{ font-size: 18px; }
-    .hero{ padding: 48px 32px 30px; }
+    .hero{ padding: 48px 32px 10px; }
     .hero h1{ font-size: 50px; }
-    .hero p{ font-size: 18px; max-width: 62ch; }
-    .nav{ padding: 14px 32px; }
-    .part{ padding: 34px 32px 10px; }
-    .song-title{ font-size: 22px; }
+    .part{ padding: 38px 32px 0; }
+    .part-title{ font-size: 26px; }
+    .song-title{ font-size: 23px; }
     .song-meta{ font-size: 15px; }
+    .tag{ font-size: 14px; }
     .video-wrap{ padding-top: 42%; }
-    .chord-measure{ font-size: 18px; padding: 10px 18px; }
   }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <p class="eyebrow">Concert de Noël · partage groupe</p>
-  <h1>Le set, piste par piste.</h1>
-  <p>La grille d'accords de chaque morceau est toujours affichée. Déplie un titre pour la chanson de référence, la version guitare seul ou guitare + batterie. Coche "En cours" pour suivre l'avancement.</p>
+  <p class="eyebrow">Concert de Noël</p>
+  <h1>De Bethléem à aujourd'hui</h1>
+  <p>Liste des chants et interprètes, parties 1 et 2. Touche un titre pour écouter la vidéo ou l'audio de référence.</p>
 </header>
 
-<nav class="nav">
-  <div class="nav-progress"><strong id="readyCount">0</strong>/<span id="totalCount">18</span> en cours</div>
-</nav>
-
-<div class="filterbar" id="filterbar">
-  <button class="filter-btn active" data-filter="all">Tous <span class="count" id="count-all">20</span></button>
-  <button class="filter-btn" data-filter="ready">En cours <span class="count" id="count-ready">0</span></button>
-  <button class="filter-btn" data-filter="notready">Pas en cours <span class="count" id="count-notready">0</span></button>
-</div>
-
-<section class="part" id="partie1">
-  <p class="part-title">Partie 1</p>
-  <p class="part-sub">9 morceaux</p>
-  <div class="songs" id="songs1"></div>
+<section class="part">
+  <div class="part-head">
+    <h2 class="part-title"><span class="kicker">1<sup>re</sup> partie</span>Bethléem</h2>
+    <span class="part-count" id="count1"></span>
+  </div>
+  <div id="songs1"></div>
 </section>
 
-<section class="part" id="partie2">
-  <p class="part-title">Partie 2</p>
-  <p class="part-sub">11 morceaux</p>
-  <div class="songs" id="songs2"></div>
+<section class="part">
+  <div class="part-head">
+    <h2 class="part-title"><span class="kicker">2<sup>e</sup> partie</span>Jésus célébré aujourd'hui</h2>
+    <span class="part-count" id="count2"></span>
+  </div>
+  <div id="songs2"></div>
 </section>
 
-<footer>Partage groupe — set list du concert de Noël gospel</footer>
+<footer>Les fichiers audio sont lus localement. Les vidéos YouTube demandent une connexion internet.</footer>
 
 <script>
-// Chaque morceau : vidéo de référence (youtube), piste(s) "sans batterie" reçue(s),
-// piste(s) "avec batterie" (à ajouter par Francis), et une grille d'accords (texte,
-// à coller par le bassiste/guitariste : lignes séparées par des retours à la ligne,
-// mesures séparées par "|").
-const DATA1 = [
-  { id:1, title:"Intro + Oh holy night", meta:"G min + A# · intro",
-    refVideo:null,
-    sansBatterie:[{label:"Intro", src:"Intro.mp3"}],
-    avecBatterie:[],
-    chords:null },
-  { id:2, title:"O come all ye faithful", meta:"version Kirk Franklin · G#m",
-    refVideo:"pBLDd_brEjk", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:3, title:"Go tell it on the mountain", meta:"version Maverick City · A maj",
-    refVideo:"z1RpUV2AQ24", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:4, title:"Jesus oh what a wonderful child", meta:"version The Walls Group · D maj",
-    refVideo:"44CvlS1csK4", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:5, title:"Coventry carol", meta:"version Gospel Faith · F min",
-    refVideo:"WBs-IoQvhBI", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:6, title:"God rest ye merry gentlemen", meta:"version Robert Glasper & Cynthia Erivo (live) · D min",
-    refVideo:"O1jz7xw9OyQ", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:7, title:"Mary did you know", meta:"version Noble G · F min",
-    refVideo:null,
-    sansBatterie:[{label:"Guitare seul", src:"Mary_did_you_know.mp3"}],
-    avecBatterie:[], chords:null },
-  { id:8, title:"Interlude musicale", meta:"F min", plain:true },
-  { id:9, title:"Afro christmas", meta:"version Joe Mettle · C maj",
-    refVideo:"UFQhHjcQUmU", sansBatterie:[], avecBatterie:[], chords:null },
+// ============================================================
+//  LISTE DU CONCERT  —  facile à modifier à la main
+//  Chaque chant : title, soloists, choir, meta (version · tonalité)
+//  et media : liste de { label, type:'youtube' | 'audio', src }
+//    - youtube : src = identifiant de la vidéo (ce qui suit "v=" dans l'URL)
+//    - audio   : src = nom du fichier mp3 placé à côté de index.html
+//  choir : 'oui' | 'non' | 'ooh'
+// ============================================================
+
+const PART1 = [
+  { title:"O Holy Night", soloists:"Chloë et Catherine", choir:"oui",
+    meta:"Intro + O Holy Night · G min + A#",
+    media:[ {label:"Intro", type:"audio", src:"Intro.mp3"} ] },
+
+  { title:"O Come All Ye Faithful", soloists:"Jonathan", choir:"oui",
+    meta:"version Kirk Franklin · G#m",
+    media:[
+      {label:"Vidéo de référence", type:"youtube", src:"pBLDd_brEjk"},
+      {label:"Audio du groupe", type:"audio", src:"o-come-all-ye-faithful.mp3"}
+    ] },
+
+  { title:"Jesus, Oh What a Wonderful Child", soloists:"Tous les solistes", choir:"oui",
+    meta:"version The Walls Group · D maj",
+    media:[
+      {label:"Vidéo de référence", type:"youtube", src:"44CvlS1csK4"},
+      {label:"Audio du groupe", type:"audio", src:"jesus-oh-what-a-wonderful-child.mp3"}
+    ] },
+
+  { title:"Go Tell It on the Mountain", soloists:"Myrella et Jonathan", choir:"oui",
+    meta:"version Maverick City · A maj",
+    media:[
+      {label:"Vidéo de référence", type:"youtube", src:"z1RpUV2AQ24"},
+      {label:"Audio du groupe", type:"audio", src:"go-tell-it-on-the-mountain.mp3"}
+    ] },
+
+  { title:"Coventry Carol", soloists:"Non précisé", choir:"ooh",
+    meta:"version Gospel Faith · F min",
+    media:[ {label:"Vidéo de référence", type:"youtube", src:"WBs-IoQvhBI"} ] },
+
+  { title:"God Rest Ye Merry Gentlemen", soloists:"Chloë", choir:"non",
+    meta:"version Robert Glasper & Cynthia Erivo (live) · D min",
+    media:[ {label:"Vidéo de référence", type:"youtube", src:"O1jz7xw9OyQ"} ] },
+
+  { title:"Mary, Did You Know", soloists:"Catherine", choir:"non",
+    meta:"version Noble G · F min",
+    media:[ {label:"Audio du groupe", type:"audio", src:"mary-did-you-know.mp3"} ] },
+
+  { title:"Afro Christmas", soloists:"Chloë", choir:"oui",
+    meta:"version Joe Mettle · C maj",
+    media:[
+      {label:"Vidéo de référence", type:"youtube", src:"UFQhHjcQUmU"},
+      {label:"Audio du groupe", type:"audio", src:"afro-christmas.mp3"}
+    ] },
 ];
 
-const DATA2 = [
-  { id:10, title:"Joyful joyful", meta:"Sister Act 2 · Db",
-    refVideo:"6Us9wOGOCLM",
-    sansBatterie:[{label:"Guitare seul", src:"joyful-joyful.mp3"}],
-    avecBatterie:[], chords:null },
-  { id:11, title:"The name of Jesus", meta:"version Maranda Curtis · Eb min",
-    refVideo:"qlN3IgQfs9M", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:12, title:"Promises", meta:"version Lisa Knowles · A maj",
-    refVideo:"FugV-gH7B1M", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:13, title:"I'll be home for christmas", meta:"A#",
-    refVideo:"4zJQOyEXUbs", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:14, title:"Have yourself a merry little christmas", meta:"version Whitney Houston · F maj",
-    refVideo:"7g79Ja0qjWU", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:15, title:"Hosanna", meta:"version Total Praise · G maj",
-    refVideo:"PdSchHT4BK0",
-    sansBatterie:[{label:"Guitare seul", src:"hosana.mp3"}],
-    avecBatterie:[], chords:null },
-  { id:16, title:"Amazing grace", meta:"version du groupe · D maj",
-    refVideo:null,
-    sansBatterie:[{label:"Guitare seul", src:"AMazing-grace-version-du-groupe.mp3"}],
-    avecBatterie:[], chords:null },
-  { id:17, title:"Compte les bienfaits de Dieu", meta:"version Samuel Joseph · F# maj",
-    refVideo:"J-NJTheJFc8", sansBatterie:[], avecBatterie:[], chords:null },
-  { id:18, title:"Chanté Noël", meta:"", plain:true },
-  { id:19, title:"Medley gospel traditionnel", meta:"Nobody knows the trouble I've seen · Soon and very soon · Let it shine · Swing low sweet chariot · Down by the riverside — version Gospel Faith · D maj",
-    refVideo:null,
-    sansBatterie:[
-      {label:"Guitare seul — rép. 1", src:"Medley-gospel01.mp3"},
-      {label:"Guitare seul — rép. 2", src:"Medley-gospel02.mp3"}
-    ],
-    avecBatterie:[], chords:null },
-  { id:20, title:"Oh happy day", meta:"version Gospel Faith · C maj",
-    refVideo:null,
-    sansBatterie:[{label:"Guitare seul", src:"happyday.mp3"}],
-    avecBatterie:[], chords:null },
+const PART2 = [
+  { title:"Joyful Joyful", soloists:"À définir", choir:"oui",
+    meta:"Sister Act 2 · Db",
+    media:[
+      {label:"Vidéo de référence", type:"youtube", src:"6Us9wOGOCLM"},
+      {label:"Audio du groupe", type:"audio", src:"joyful-joyful.mp3"}
+    ] },
+
+  { title:"The Name of Jesus", soloists:"Princesse", choir:"oui",
+    meta:"version Maranda Curtis · Eb min",
+    media:[
+      {label:"Vidéo de référence", type:"youtube", src:"qlN3IgQfs9M"},
+      {label:"Audio du groupe", type:"audio", src:"the-name-of-jesus.mp3"}
+    ] },
+
+  { title:"Promises", soloists:"Catherine", choir:"oui",
+    meta:"version Lisa Knowles · A maj",
+    media:[
+      {label:"Vidéo de référence", type:"youtube", src:"FugV-gH7B1M"},
+      {label:"Audio du groupe", type:"audio", src:"promises.mp3"}
+    ] },
+
+  { title:"Amazing Grace", soloists:"Princesse", choir:"non",
+    meta:"version du groupe · D maj",
+    media:[ {label:"Audio du groupe", type:"audio", src:"amazing-grace.mp3"} ] },
+
+  { title:"I'll Be Home", soloists:"Jonathan", choir:"non",
+    meta:"I'll be home for Christmas · A#",
+    media:[ {label:"Vidéo de référence", type:"youtube", src:"4zJQOyEXUbs"} ] },
+
+  { title:"Have Yourself a Merry Little Christmas", soloists:"Chloë", choir:"non",
+    meta:"version Whitney Houston · F maj",
+    media:[ {label:"Vidéo de référence", type:"youtube", src:"7g79Ja0qjWU"} ] },
+
+  { title:"Hosanna", soloists:"À définir", choir:"oui",
+    meta:"version Total Praise · G maj",
+    media:[
+      {label:"Vidéo de référence", type:"youtube", src:"PdSchHT4BK0"},
+      {label:"Audio du groupe", type:"audio", src:"hosanna.mp3"}
+    ] },
+
+  { title:"Medley Gospel traditionnel", soloists:"Tous", choir:"oui",
+    meta:"Nobody knows the trouble I've seen · Soon and very soon · Let it shine · Swing low sweet chariot · Down by the riverside · version Gospel Faith · D maj",
+    media:[
+      {label:"Audio 1", type:"audio", src:"Medley-gospel01.mp3"},
+      {label:"Audio 2", type:"audio", src:"Medley-gospel02.mp3"}
+    ] },
+
+  { title:"Compte les bienfaits", soloists:"Jonathan", choir:"non",
+    meta:"Compte les bienfaits de Dieu · version Samuel Joseph · F# maj",
+    media:[ {label:"Vidéo de référence", type:"youtube", src:"J-NJTheJFc8"} ] },
+
+  { title:"Chanté Nwel", soloists:"Tous", choir:"oui",
+    meta:"",
+    media:[] },
+
+  { title:"Oh Happy Day", soloists:"Tous", choir:"oui",
+    meta:"version Gospel Faith · C maj",
+    media:[ {label:"Audio du groupe", type:"audio", src:"oh-happy-day.mp3"} ] },
 ];
 
-const ALL_SONGS = [...DATA1, ...DATA2];
-const PLAYABLE_SONGS = ALL_SONGS.filter(s => !s.plain);
+// ---------- Rendu ----------
+const CHOIR_LABEL = { oui:"Chœur", non:"Sans chœur", ooh:"Chœur (« Ooh »)" };
 
-// ---------- Statut "prêt" : robuste même si localStorage est bloqué (Safari file://) ----------
-const STORAGE_KEY = "gospel-groupe-ready";
-let readyStore = {};
-try{ readyStore = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
-catch(e){ readyStore = {}; }
-
-function isReady(id){ return !!readyStore[id]; }
-function setReady(id, val){
-  readyStore[id] = val;
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(readyStore)); }
-  catch(e){ /* on continue en mémoire si la sauvegarde échoue */ }
+function esc(str){
+  return String(str).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 }
 
-let currentFilter = 'all';
-
-function parseChords(text){
-  return text.trim().split('\n').map(row =>
-    row.split('|').map(m => m.trim()).filter(Boolean)
-  ).filter(row => row.length);
-}
-
-function renderChordPane(song){
-  if(!song.chords){
-    return `<div class="placeholder-box">
-      <strong>Grille pas encore reçue</strong>
-      À venir de la part du bassiste ou du guitariste.
-    </div>`;
+function mediaPane(m){
+  if(m.type === 'youtube'){
+    return `<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${esc(m.src)}" title="${esc(m.label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=${esc(m.src)}" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>`;
   }
-  const rows = parseChords(song.chords);
-  const rowsHtml = rows.map(row =>
-    `<div class="chord-row">${row.map(m => `<span class="chord-measure">${m}</span>`).join('')}</div>`
-  ).join('');
-  return `<div class="chord-chart">${rowsHtml}</div>`;
+  return `<audio controls preload="none" src="${esc(m.src)}"></audio>`;
 }
 
-function renderMedia(song){
-  const tabs = [];
-
-  if(song.refVideo){
-    tabs.push({
-      label: "Chanson de référence",
-      pane: `<div class="video-wrap"><iframe loading="lazy" src="https://www.youtube.com/embed/${song.refVideo}" title="${song.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-    });
-  }
-
-  song.sansBatterie.forEach(v => {
-    tabs.push({ label: v.label, pane: `<audio controls preload="none" src="${v.src}"></audio>` });
+function renderMedia(song, body, activeIndex){
+  const media = song.media;
+  const tabs = media.length > 1
+    ? `<div class="media-tabs">${media.map((m,i) =>
+        `<button class="media-tab${i === activeIndex ? ' active' : ''}" data-i="${i}">${esc(m.label)}</button>`).join('')}</div>`
+    : '';
+  body.innerHTML = tabs + mediaPane(media[activeIndex]);
+  body.querySelectorAll('.media-tab').forEach(btn => {
+    btn.addEventListener('click', () => renderMedia(song, body, Number(btn.dataset.i)));
   });
-
-  if(song.avecBatterie.length){
-    song.avecBatterie.forEach(v => {
-      tabs.push({ label: v.label || "Guitare + batterie", pane: `<audio controls preload="none" src="${v.src}"></audio>` });
-    });
-  } else {
-    tabs.push({
-      label: "Guitare + batterie",
-      empty: true,
-      pane: `<div class="placeholder-box">
-        <strong>Pas encore enregistrée</strong>
-        Francis ajoutera la version avec batterie ici après répétition.
-      </div>`
-    });
-  }
-
-  const tabsHtml = `<div class="media-tabs">${tabs.map((t,i) =>
-    `<button class="media-tab${i===0 ? ' active' : ''}${t.empty ? ' empty' : ''}" data-index="${i}">${t.label}</button>`
-  ).join('')}</div>`;
-
-  const panesHtml = tabs.map((t,i) =>
-    `<div class="media-pane${i===0 ? ' active' : ''}" data-index="${i}">${t.pane}</div>`
-  ).join('');
-
-  return `<div class="song-media">${tabsHtml}${panesHtml}</div>`;
 }
 
-function renderSong(song){
+function renderSong(song, n){
   const el = document.createElement('div');
-  el.className = 'song' + (song.plain ? ' plain' : '');
-  el.id = 'song-' + song.id;
+  const hasMedia = song.media.length > 0;
+  el.className = 'song' + (hasMedia ? '' : ' plain');
 
-  const mediaHtml = song.plain ? '' : renderMedia(song);
+  const soloTag = /définir|précisé/i.test(song.soloists)
+    ? `<span class="tag tbd">${esc(song.soloists)}</span>`
+    : `<span class="tag solo">${esc(song.soloists)}</span>`;
 
   el.innerHTML = `
     <div class="song-head">
-      <div class="song-head-top">
-        <span class="song-num">${song.id}</span>
-        <div class="song-main">
-          <p class="song-title">${song.title}</p>
-          ${song.meta ? `<p class="song-meta">${song.meta}</p>` : ''}
+      <span class="song-num">${n}</span>
+      <div class="song-main">
+        <p class="song-title">${esc(song.title)}</p>
+        ${song.meta ? `<p class="song-meta">${esc(song.meta)}</p>` : ''}
+        <div class="song-tags">
+          ${soloTag}
+          <span class="tag">${CHOIR_LABEL[song.choir]}</span>
         </div>
-        ${!song.plain ? `<div class="song-head-right">
-          <div class="ready-switch" data-id="${song.id}"></div>
-          <span class="ready-label">En cours</span>
-          <span class="song-chevron">▾</span>
-        </div>` : ''}
       </div>
+      ${hasMedia ? '<span class="song-chevron">▾</span>' : ''}
     </div>
-    ${!song.plain ? `<div class="chords-fixed">
-      <p class="chords-label">Accords</p>
-      ${renderChordPane(song)}
-    </div>` : ''}
-    ${!song.plain ? `<div class="song-body">${mediaHtml}</div>` : ''}
+    ${hasMedia ? '<div class="song-body"></div>' : ''}
   `;
 
-  if(song.plain) return el;
-
-  function recalcBody(){
+  if(hasMedia){
     const body = el.querySelector('.song-body');
-    if(el.classList.contains('open')){ body.style.maxHeight = body.scrollHeight + 'px'; }
-  }
-
-  el.querySelector('.song-head-top').addEventListener('click', () => {
-    el.classList.toggle('open');
-    recalcBody();
-    if(!el.classList.contains('open')){ el.querySelector('.song-body').style.maxHeight = '0px'; }
-  });
-
-  el.querySelector('.ready-switch').addEventListener('click', (e) => {
-    e.stopPropagation();
-    const newVal = !isReady(song.id);
-    setReady(song.id, newVal);
-    el.classList.toggle('ready', newVal);
-    updateCounters();
-  });
-
-  el.querySelectorAll('.media-tab').forEach(tab => {
-    tab.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const idx = tab.dataset.index;
-      el.querySelectorAll('.media-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      el.querySelectorAll('.media-pane').forEach(p => {
-        const active = p.dataset.index === idx;
-        p.classList.toggle('active', active);
-        if(!active){
-          const media = p.querySelector('audio, video');
-          if(media) media.pause();
-          const frame = p.querySelector('iframe');
-          if(frame) frame.src = frame.src;
-        }
-      });
-      recalcBody();
+    el.querySelector('.song-head').addEventListener('click', () => {
+      const opening = !el.classList.contains('open');
+      el.classList.toggle('open', opening);
+      if(opening) renderMedia(song, body, 0);
+      else body.innerHTML = ''; // coupe la lecture en refermant
     });
-  });
-
-  if(isReady(song.id)) el.classList.add('ready');
-
+  }
   return el;
 }
 
-const songs1El = document.getElementById('songs1');
-const songs2El = document.getElementById('songs2');
-DATA1.forEach(s => songs1El.appendChild(renderSong(s)));
-DATA2.forEach(s => songs2El.appendChild(renderSong(s)));
-
-function updateCounters(){
-  const readyN = PLAYABLE_SONGS.filter(s => isReady(s.id)).length;
-  document.getElementById('readyCount').textContent = readyN;
-  document.getElementById('totalCount').textContent = PLAYABLE_SONGS.length;
-  document.getElementById('count-all').textContent = ALL_SONGS.length;
-  document.getElementById('count-ready').textContent = readyN;
-  document.getElementById('count-notready').textContent = PLAYABLE_SONGS.length - readyN;
-  applyFilter();
+function renderPart(list, containerId, countId){
+  const box = document.getElementById(containerId);
+  list.forEach((song, i) => box.appendChild(renderSong(song, i + 1)));
+  document.getElementById(countId).textContent = list.length + ' chants';
 }
 
-function applyFilter(){
-  ALL_SONGS.forEach(song => {
-    const el = document.getElementById('song-' + song.id);
-    if(!el) return;
-    let match = true;
-    if(currentFilter === 'ready') match = !song.plain && isReady(song.id);
-    if(currentFilter === 'notready') match = !song.plain && !isReady(song.id);
-    el.style.display = match ? '' : 'none';
-  });
-}
-
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    currentFilter = btn.dataset.filter;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    applyFilter();
-  });
-});
-
-updateCounters();
+renderPart(PART1, 'songs1', 'count1');
+renderPart(PART2, 'songs2', 'count2');
 </script>
 
 </body>
